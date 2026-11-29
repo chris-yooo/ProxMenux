@@ -63,7 +63,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -138,7 +138,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -1105,6 +1105,39 @@
     "os": "alpine"
   },
   {
+    "name": "ALT Linux",
+    "slug": "alt-vm",
+    "desc": "ALT Linux is an RPM-based distribution whose packages are managed with apt-get (apt-rpm). This creates an ALT p11 VM on an Incus host.",
+    "script": "vm/alt-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/alt-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/alt-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://en.altlinux.org/",
+    "documentation": "https://en.altlinux.org/Documentation",
+    "logo": "",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "Ampache",
     "slug": "ampache",
     "desc": "Ampache is a web-based audio streaming application and file manager that allows you to access your music & videos from anywhere. It features a powerful music catalog, multiple user support, transcoding, streaming, and more.",
@@ -1243,7 +1276,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -2612,7 +2645,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -3169,7 +3202,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -3344,7 +3377,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -4189,7 +4222,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -4300,7 +4333,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -4687,7 +4720,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -5631,7 +5664,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -5762,7 +5795,9 @@
     "category_names": [
       "Network & Firewall"
     ],
-    "notes": [],
+    "notes": [
+      "After editing restart with: 'systemctl restart ddns-updater.service'"
+    ],
     "warnings": [
       "Edit /opt/ddns-updater/data/config.json with your DNS provider settings before use."
     ],
@@ -6070,42 +6105,6 @@
       "password": "deluge"
     },
     "os": "debian"
-  },
-  {
-    "name": "PVE Startup Dependency Check",
-    "slug": "dependency-check",
-    "desc": "This script checks for the presence of required dependencies before starting a VM or LXC container in Proxmox. It ensures that all referenced storages are available and, additionally, supports the usage of tags to check for specific dependencies. If any required dependency is missing, the VM or container will not start until the issue is resolved. This script is designed to be used as a Proxmox hookscript, which can be applied to both QEMU VMs and LXC containers.",
-    "script": "tools/pve/dependency-check.sh",
-    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/dependency-check.sh",
-    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/tools/pve/dependency-check.sh",
-    "type": "pve",
-    "type_id": "1uyjfno0fpf5buh",
-    "categories": [
-      "scriptcat00001"
-    ],
-    "category_names": [
-      "Host Management"
-    ],
-    "notes": [
-      "Execute within the Proxmox shell",
-      "The script supports --install (default), --status and --uninstall for clean lifecycle management.",
-      "To wait until a certain host is available, tag the VM or container with `dep_ping_<hostname>` where `<hostname>` is the name or IP of the host to ping. The script will wait until the host is reachable before proceeding with the startup.",
-      "To wait until a certain TCP port is open, tag the VM or container with `dep_tcp_<hostname>_<port>` where `<hostname>` is the name or IP of the host and `<port>` is the TCP port number. The script will wait until the port is open before proceeding with the startup."
-    ],
-    "warnings": [],
-    "port": 0,
-    "website": "",
-    "documentation": "",
-    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/proxmox.webp",
-    "updateable": false,
-    "privileged": false,
-    "has_arm": true,
-    "is_dev": true,
-    "execute_in": [
-      "pve"
-    ],
-    "config_path": "",
-    "os": ""
   },
   {
     "name": "Devuan",
@@ -6732,7 +6731,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -8977,7 +8976,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -9283,12 +9282,45 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
     "config_path": "",
     "os": "debian"
+  },
+  {
+    "name": "FreeBSD",
+    "slug": "freebsd-vm",
+    "desc": "FreeBSD is an open-source Unix-like operating system with its own kernel, base system and ports collection. This creates a FreeBSD 15.1 VM on an Incus host.",
+    "script": "vm/freebsd-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/freebsd-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/freebsd-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- sh`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://www.freebsd.org/",
+    "documentation": "https://docs.freebsd.org/en/books/handbook/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/freebsd.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
   },
   {
     "name": "FreePBX",
@@ -9352,7 +9384,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -9666,6 +9698,39 @@
       "password": ""
     },
     "os": "gentoo"
+  },
+  {
+    "name": "Gentoo",
+    "slug": "gentoo-vm",
+    "desc": "Gentoo is a source-based rolling-release distribution that compiles packages locally with Portage. This creates a Gentoo VM with the systemd profile on an Incus host.",
+    "script": "vm/gentoo-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/gentoo-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/gentoo-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://www.gentoo.org/",
+    "documentation": "https://wiki.gentoo.org/wiki/Handbook:AMD64",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/gentoo.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
   },
   {
     "name": "GeoPulse",
@@ -10440,7 +10505,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -11255,7 +11320,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -12080,7 +12145,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -13197,7 +13262,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -14098,7 +14163,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -14619,7 +14684,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -15869,7 +15934,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -17026,7 +17091,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -17855,7 +17920,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -18185,6 +18250,39 @@
     "os": "debian"
   },
   {
+    "name": "NixOS",
+    "slug": "nixos-vm",
+    "desc": "NixOS is a Linux distribution configured declaratively in configuration.nix and built with nixos-rebuild. This creates a NixOS unstable VM on an Incus host.",
+    "script": "vm/nixos-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/nixos-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/nixos-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://nixos.org/",
+    "documentation": "https://nixos.org/manual/nixos/unstable/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/nixos.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "NocoBase",
     "slug": "nocobase",
     "desc": "NocoBase is an extensible no-code and low-code platform for building internal tools and business applications. You model data in collections, assemble pages from tables, forms, kanban and chart blocks, automate processes with workflows and extend everything through plugins.",
@@ -18497,7 +18595,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -19459,6 +19557,39 @@
     "os": "openeuler"
   },
   {
+    "name": "openEuler",
+    "slug": "openeuler-vm",
+    "desc": "openEuler is an open-source, RPM-based enterprise Linux distribution managed with dnf. This creates an openEuler 24.03 LTS VM on an Incus host.",
+    "script": "vm/openeuler-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/openeuler-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/openeuler-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://www.openeuler.org/en/",
+    "documentation": "https://docs.openeuler.org/en/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/openeuler.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "Opengist",
     "slug": "opengist",
     "desc": "Self-hosted pastebin powered by Git, open-source alternative to Github Gist.",
@@ -19744,6 +19875,39 @@
     "os": "opensuse"
   },
   {
+    "name": "openSUSE",
+    "slug": "opensuse-vm",
+    "desc": "openSUSE Tumbleweed is a rolling-release distribution with zypper and btrfs snapshots. This creates a Tumbleweed VM on an Incus host.",
+    "script": "vm/opensuse-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/opensuse-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/opensuse-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://www.opensuse.org/",
+    "documentation": "https://doc.opensuse.org/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/opensuse.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "OpenThread Border Router",
     "slug": "openthread-br",
     "desc": "OpenThread Border Router (OTBR) connects a Thread network to other IP-based networks such as Wi-Fi or Ethernet, providing bidirectional connectivity, mDNS/SRP service discovery, NAT64, and external Thread commissioning.",
@@ -19796,7 +19960,7 @@
       "AI / Coding & Dev-Tools"
     ],
     "notes": [
-      "A root API key is generated during install and printed at the end of the setup; it is also stored as server.root_api_key in /opt/openviking_data/ov.conf."
+      "A root API key is generated during install - it is stored as server.root_api_key in /opt/openviking_data/ov.conf."
     ],
     "warnings": [
       "Model API keys must be configured in /opt/openviking_data/ov.conf (embedding and VLM sections) before the server can store or retrieve memory. Edit the file and restart the service afterwards."
@@ -19808,7 +19972,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -20521,9 +20685,7 @@
       "AI / Coding & Dev-Tools"
     ],
     "notes": [],
-    "warnings": [
-      "This repo is currently not maintained. The Maintainer working on a full rewriting of the entire codebase with a more stable, up-to-date architecture."
-    ],
+    "warnings": [],
     "port": 3000,
     "website": "https://github.com/clusterzx/paperless-ai",
     "documentation": "https://github.com/clusterzx/paperless-ai/wiki/1.-Home",
@@ -24062,6 +24224,39 @@
     "os": "debian"
   },
   {
+    "name": "Rocky Linux",
+    "slug": "rockylinux-vm",
+    "desc": "Rocky Linux is a community enterprise distribution compatible with Red Hat Enterprise Linux. This creates a Rocky Linux 10 VM on an Incus host.",
+    "script": "vm/rockylinux-vm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/vm/rockylinux-vm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/vm/rockylinux-vm.sh",
+    "type": "vm",
+    "type_id": "lte524abgx960bd",
+    "categories": [
+      "scriptcat00002"
+    ],
+    "category_names": [
+      "Operating Systems & Appliances"
+    ],
+    "notes": [
+      "No password is set. Open a shell with `incus exec <name> -- bash`, or set credentials through cloud-init in the advanced settings."
+    ],
+    "warnings": [],
+    "port": 0,
+    "website": "https://rockylinux.org/",
+    "documentation": "https://docs.rockylinux.org/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/rocky-linux.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "RomM",
     "slug": "romm",
     "desc": "RomM (ROM Manager) allows you to scan, enrich, browse and play your game collection with a clean and responsive interface. Support for multiple platforms, various naming schemes, and custom tags.",
@@ -25826,7 +26021,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -26770,7 +26965,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -26982,7 +27177,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -28811,7 +29006,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -29596,7 +29791,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -30386,7 +30581,7 @@
     "updateable": false,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "vm"
     ],
@@ -30861,7 +31056,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -31043,7 +31238,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
