@@ -591,7 +591,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -621,8 +621,8 @@
       "Keep SECRET_KEY in /opt/aiostreams_data/.env: changing it after the first run invalidates all saved encrypted configs. Back up the .env file."
     ],
     "port": 3000,
-    "website": "https://github.com/Viren070/AIOStreams",
-    "documentation": "https://docs.aiostreams.viren070.me/",
+    "website": "https://aiostreams.org",
+    "documentation": "https://aiostreams.org/getting-started",
     "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/aiostreams.webp",
     "updateable": true,
     "privileged": false,
@@ -732,7 +732,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -4341,6 +4341,45 @@
     "os": "debian"
   },
   {
+    "name": "Claper",
+    "slug": "claper",
+    "desc": "Claper is an interactive presentation tool. Attendees join a presentation from their phone with an event code to ask questions, answer polls, quizzes and forms, and react live, while the presenter shows the uploaded slides with the interaction overlay.",
+    "script": "ct/claper.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/claper.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/claper.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00012"
+    ],
+    "category_names": [
+      "Documents & Notes"
+    ],
+    "notes": [
+      "Log in as admin@claper.co with the CLAPER_ADMIN_PASSWORD from /opt/claper_data/.env."
+    ],
+    "warnings": [
+      "Anyone who can reach Claper can register an account. Set ENABLE_ACCOUNT_CREATION=false in /opt/claper_data/.env and restart claper to close sign-up."
+    ],
+    "port": 4000,
+    "website": "https://claper.co",
+    "documentation": "https://docs.claper.co",
+    "logo": "https://cdn.jsdelivr.net/gh/ClaperCo/Claper@main/priv/static/images/logo.svg",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "admin@claper.co",
+      "password": ""
+    },
+    "os": "debian"
+  },
+  {
     "name": "PVE LXC Cleaner",
     "slug": "clean-lxcs",
     "desc": "This script provides options to delete logs and cache, and repopulate apt lists for Ubuntu and Debian systems.",
@@ -4614,7 +4653,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -6553,7 +6592,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -9290,6 +9329,44 @@
     "os": "debian"
   },
   {
+    "name": "Frappe HRMS",
+    "slug": "frappe-hrms",
+    "desc": "Frappe HRMS is an open source HR and payroll system built on the Frappe framework. It covers employee management, onboarding, leave, attendance, recruitment, payroll, taxation and expense claims, with a mobile app.",
+    "script": "ct/frappe-hrms.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/frappe-hrms.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/frappe-hrms.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00025"
+    ],
+    "category_names": [
+      "Business & ERP"
+    ],
+    "notes": [
+      "The site name defaults to site1.local; set var_hrms_site (e.g. the public hostname) before running the script to change it. The site answers on any host, so the container IP works too.",
+      "The admin password is in /opt/frappe-bench/.env inside the container."
+    ],
+    "warnings": [],
+    "port": 80,
+    "website": "https://frappe.io/hr",
+    "documentation": "https://docs.frappe.io/hr/introduction",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/frappe.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "Administrator",
+      "password": ""
+    },
+    "os": "debian"
+  },
+  {
     "name": "FreeBSD",
     "slug": "freebsd-vm",
     "desc": "FreeBSD is an open-source Unix-like operating system with its own kernel, base system and ports collection. This creates a FreeBSD 15.1 VM on an Incus host.",
@@ -11528,7 +11605,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -11989,6 +12066,41 @@
     "os": "debian"
   },
   {
+    "name": "Horilla HR",
+    "slug": "horilla-hr",
+    "desc": "Horilla HR is an open source human resource management system. It covers employee records, attendance and leave, recruitment, payroll, performance, helpdesk tickets, and role-based dashboards with reports.",
+    "script": "ct/horilla-hr.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/horilla-hr.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/horilla-hr.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00025"
+    ],
+    "category_names": [
+      "Business & ERP"
+    ],
+    "notes": [
+      "On first visit choose \"Initialize Database\" and enter DB_INIT_PASSWORD from /opt/horilla/.env to create the admin account."
+    ],
+    "warnings": [
+      "Served by gunicorn with DEBUG=False; put a reverse proxy with HTTPS in front before exposing it."
+    ],
+    "port": 8000,
+    "website": "https://www.horilla.com/",
+    "documentation": "https://docs.horilla.com/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/horilla.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "os": "debian"
+  },
+  {
     "name": "HortusFox",
     "slug": "hortusfox",
     "desc": "HortusFox is a collaborative plant management system for plant enthusiasts. Manage, document and track your entire plant collection – self-hosted and privacy-friendly.",
@@ -12054,6 +12166,38 @@
     ],
     "config_path": "",
     "os": "debian"
+  },
+  {
+    "name": "PVE Host Hardening",
+    "slug": "host-hardening",
+    "desc": "A guided security check for a Proxmox VE host and its guests, run once on demand. It reports what is open: missing updates, a release without support, CPU flaws, who gets in as root (SSH keys, accounts, sudo), a missing second factor, API tokens with full rights, a public address, a web interface reachable from everywhere, the firewall off, port forwards and open NFS or Samba shares. Inside containers and VMs with a guest agent it looks for empty passwords, root login with a password, waiting security updates and risky mounts. Selected findings are closed one by one with Proxmox's own settings: keys-only SSH for root on the host and in guests, fail2ban, an address limit for the web interface, the datacenter firewall and its extras, a notification address, rpcbind off, automatic security updates in Debian and Ubuntu guests, and empty root passwords. Every change asks first and can be undone.",
+    "script": "tools/pve/host-hardening.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/pve/host-hardening.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/tools/pve/host-hardening.sh",
+    "type": "pve",
+    "type_id": "1uyjfno0fpf5buh",
+    "categories": [],
+    "category_names": [],
+    "notes": [
+      "Run it in the Proxmox VE host shell as root. \"Check only\" changes nothing.",
+      "VMs are looked into only when a QEMU guest agent runs inside. In a cluster, run it on every node; the firewall setting applies to all nodes at once."
+    ],
+    "warnings": [
+      "Limiting the web interface and switching on the firewall take themselves back unless you confirm within 3 minutes that the host is still reachable."
+    ],
+    "port": 0,
+    "website": "https://community-scripts.org",
+    "documentation": "https://pve.proxmox.com/pve-docs/chapter-pve-firewall.html",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/proxmox.webp",
+    "updateable": false,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "pve"
+    ],
+    "config_path": "",
+    "os": ""
   },
   {
     "name": "HyperHDR",
@@ -14059,7 +14203,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -14272,7 +14416,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -17533,7 +17677,7 @@
     "updateable": false,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "vm"
     ],
@@ -18308,7 +18452,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -18907,7 +19051,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -20003,7 +20147,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -20217,6 +20361,39 @@
     "os": ""
   },
   {
+    "name": "OrangeHRM",
+    "slug": "orangehrm",
+    "desc": "OrangeHRM is an open source human resource management system covering employee records, leave, time and attendance, recruitment, performance and reporting. Each module can be used on its own or with the others.",
+    "script": "ct/orangehrm.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/orangehrm.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/orangehrm.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00025"
+    ],
+    "category_names": [
+      "Business & ERP"
+    ],
+    "notes": [
+      "Open the container IP to finish setup in the web installer, using the database details in /opt/orangehrm.env."
+    ],
+    "warnings": [],
+    "port": 80,
+    "website": "https://www.orangehrm.com/",
+    "documentation": "https://starterhelp.orangehrm.com/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/orangehrm.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "os": "debian"
+  },
+  {
     "name": "Orb",
     "slug": "orb",
     "desc": "Orb continuously measures internet quality rather than just speed, scoring responsiveness, reliability and bandwidth into a single Orb Score. The sensor is a headless agent that runs 24/7, uploads its measurements to your Orb account, and is viewed from the Orb mobile or desktop app. Orb is free for up to five sensors.",
@@ -20278,7 +20455,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -20591,6 +20768,40 @@
     "is_dev": false,
     "execute_in": [
       "pve"
+    ],
+    "config_path": "",
+    "os": "debian"
+  },
+  {
+    "name": "PancakeSlicer",
+    "slug": "pancakeslicer",
+    "desc": "PancakeSlicer is a self-hostable, web-based slicer for non-planar 3D printing, built on the OrcaSlicer engine. One central instance gives a whole household or makerspace a single shared set of printers, filaments and profiles reachable from any browser, with dynamic profiles that adapt to nozzle size and layer height instead of a profile per combination.",
+    "script": "ct/pancakeslicer.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/pancakeslicer.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/pancakeslicer.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00000"
+    ],
+    "category_names": [
+      "Miscellaneous"
+    ],
+    "notes": [],
+    "warnings": [
+      "Non-planar slicing is experimental and can damage a printer. Review the G-code preview before every print and supervise non-planar jobs.",
+      "The service has no authentication by default and printer connections default to LAN. Anyone who can reach http://<IP>:6868 can add printers and start prints. Before exposing this somewhere where that might be a problem, either: uncomment and give a value to ORCA_WEB_BEARER_TOKEN in /opt/pancakeslicer_data/pancakeslicer.env for the built-in auth then restart the service, or put it behind an authed reverse proxy."
+    ],
+    "port": 6868,
+    "website": "https://pancake.cooking/",
+    "documentation": "https://github.com/ZimengXiong/PancakeSlicer/blob/main/README.md",
+    "logo": "https://raw.githubusercontent.com/ZimengXiong/PancakeSlicer/main/web/public/logo.svg",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
     ],
     "config_path": "",
     "os": "debian"
@@ -22186,7 +22397,7 @@
     ],
     "notes": [
       "Set a password after installation for postgres user by running `echo \"ALTER USER postgres with encrypted password 'your_password';\" | sudo -u postgres psql`",
-      "Debian script offers versions `15, 16, 17, 18`, while Alpine script offers versions `15, 16, 17`."
+      "Debian script offers versions `15, 16, 17, 18`, while Alpine script offers versions `15, 16, 17, 18`."
     ],
     "warnings": [],
     "port": 5432,
@@ -22220,7 +22431,7 @@
     ],
     "notes": [
       "Set a password after installation for postgres user by running `echo \"ALTER USER postgres with encrypted password 'your_password';\" | sudo -u postgres psql`",
-      "Debian script offers versions `15, 16, 17, 18`, while Alpine script offers versions `15, 16, 17`."
+      "Debian script offers versions `15, 16, 17, 18`, while Alpine script offers versions `15, 16, 17, 18`."
     ],
     "warnings": [],
     "port": 5432,
@@ -24310,7 +24521,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -27386,7 +27597,7 @@
     "port": 3773,
     "website": "https://t3.codes",
     "documentation": "https://github.com/pingdotgg/t3code/tree/main/docs",
-    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/t3code.webp",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/t3-code.webp",
     "updateable": true,
     "privileged": false,
     "has_arm": false,
@@ -30343,7 +30554,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -31372,7 +31583,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
