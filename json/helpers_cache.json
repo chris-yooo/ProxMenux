@@ -1514,7 +1514,9 @@
     "notes": [
       "Configuration file is not created at install time. Example is at: `https://cwiki.apache.org/confluence/display/TIKA/TikaServer+in+Tika+2.x`"
     ],
-    "warnings": [],
+    "warnings": [
+      "Paperless-ngx does not work with the current majors yet: Gotenberg 9 renamed the `pdfa` field and moved the PDF engine routes (paperless-ngx/paperless-ngx#14839), Tika 4 removed the `/tika/form` routes (paperless-ngx/paperless-ngx#14579)"
+    ],
     "port": 9998,
     "website": "https://tika.apache.org/",
     "documentation": "https://cwiki.apache.org/confluence/display/tika",
@@ -2129,8 +2131,7 @@
       "Authentication & Security"
     ],
     "notes": [
-      "Main config /etc/authentik/config.yml. The configuration files for individual services such as server, worker, outposts are located in the /etc/default/ directory and their names start with 'authentik-*'",
-      "If you want automatic GeoIP updates, create a free account at https://www.maxmind.com/en/geolite2/signup, then edit the /usr/local/etc/GeoIP.conf file with your credentials and remove the # in front of the geoipupdate line in the crontab."
+      "Main config /etc/authentik/config.yml. The configuration files for individual services such as server, worker, outposts are located in the /etc/default/ directory and their names start with 'authentik-*'"
     ],
     "warnings": [],
     "port": 9443,
@@ -3589,6 +3590,44 @@
     "os": "debian"
   },
   {
+    "name": "camera.ui",
+    "slug": "camera-ui",
+    "desc": "camera.ui is a local-first camera and NVR platform that brings RTSP, ONVIF and brand-plugin cameras into one system with live view, object, face and sound detection, and continuous or event recording. It connects to HomeKit, Home Assistant and MQTT and has a visual automation editor. Episodes, search, push clips and MP4 export need a paid camera.ui Pro subscription.",
+    "script": "ct/camera-ui.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/camera-ui.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/camera-ui.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00015"
+    ],
+    "category_names": [
+      "NVR & Cameras"
+    ],
+    "notes": [
+      "Open https://<IP>:3443 and accept the self-signed certificate. After the first admin/admin login, the setup wizard makes you set a new password.",
+      "The camera.ui server updates itself from the Updates page in the web UI and needs about 2 GB free disk for that. The update script only updates the launcher."
+    ],
+    "warnings": [],
+    "port": 3443,
+    "website": "https://cameraui.com/",
+    "documentation": "https://docs.cameraui.com/",
+    "logo": "https://cdn.jsdelivr.net/gh/cameraui/camera.ui@master/.github/logo.png",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": false,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "admin",
+      "password": "admin"
+    },
+    "os": "debian"
+  },
+  {
     "name": "Cap",
     "slug": "cap",
     "desc": "Cap is an open-source alternative to Loom. Record your screen and camera with the Cap desktop app or the browser, upload to your own server and share each recording by link, with comments, reactions and viewer analytics.",
@@ -4160,7 +4199,7 @@
   {
     "name": "Chibisafe",
     "slug": "chibisafe",
-    "desc": "Chibisafe is a self-hosted file uploader and sharing service with chunked drag-and-drop uploads, albums, snippets and a built-in URL shortener. It supports user accounts with storage quotas, public or invite-only mode, an admin panel, S3 storage and uploads from ShareX or its API.",
+    "desc": "Chibisafe is a self-hosted file library and sharing service with resumable drag-and-drop uploads, folders, tags and a media gallery. It supports user accounts with roles and storage quotas, public or invite-only mode, passkeys and two-factor sign-in, share links for files and folders, S3 storage and uploads from ShareX or its API.",
     "script": "ct/chibisafe.sh",
     "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/chibisafe.sh",
     "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/chibisafe.sh",
@@ -4173,10 +4212,13 @@
       "Files & Downloads"
     ],
     "notes": [
-      "Log in as admin with the ADMIN_PASSWORD from /opt/chibisafe_data/.env inside the container."
+      "Log in as admin with the INSTANCE_ADMIN_PASSWORD from /opt/chibisafe_data/.env inside the container.",
+      "Chibisafe only works over HTTPS, so the container serves a self-signed certificate. Behind your own reverse proxy, point it at port 24424 and set PUBLIC_ORIGIN and TRUSTED_ORIGINS in the .env file to its address."
     ],
-    "warnings": [],
-    "port": 80,
+    "warnings": [
+      "Containers still on Chibisafe 6 are not updated: version 7 takes their data only through upstream's migration."
+    ],
+    "port": 443,
     "website": "https://chibisafe.app/",
     "documentation": "https://chibisafe.app/docs",
     "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/chibisafe.webp",
@@ -4861,7 +4903,7 @@
     "website": "https://www.comfy.org/",
     "documentation": "https://github.com/comfyanonymous/ComfyUI",
     "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/comfyui.webp",
-    "updateable": true,
+    "updateable": false,
     "privileged": false,
     "has_arm": true,
     "is_dev": false,
@@ -7348,6 +7390,43 @@
     "os": "debian"
   },
   {
+    "name": "EdgeEver",
+    "slug": "edgeever",
+    "desc": "EdgeEver is an AI-native note-taking app and Evernote/Obsidian alternative with rich notes, tables, whiteboards, mind maps and posters. It syncs instantly across its web, desktop and mobile apps, and adds a web clipper, importers for Evernote, Obsidian and Notion, and a remote MCP server for AI agents.",
+    "script": "ct/edgeever.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/edgeever.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/edgeever.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00012"
+    ],
+    "category_names": [
+      "Documents & Notes"
+    ],
+    "notes": [
+      "Log in as admin with EDGE_EVER_AUTH_PASSWORD from /opt/edgeever_data/.env. The password only seeds a new database; change it later in the app."
+    ],
+    "warnings": [],
+    "port": 8787,
+    "website": "https://edgeever.org",
+    "documentation": "https://github.com/tianma-if/edgeever/blob/main/docs/deploy-docker.md",
+    "logo": "https://cdn.jsdelivr.net/gh/tianma-if/edgeever@main/assets/brand/edgeever-icon.svg",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "admin",
+      "password": ""
+    },
+    "os": "debian"
+  },
+  {
     "name": "Elasticsearch",
     "slug": "elasticsearch",
     "desc": "Elasticsearch is a distributed search and analytics engine. It is mostly deployed as the backend for something else - log aggregation, full-text search in an application, or as the storage layer for Graylog and similar tools. This installs a single node from the official Elastic repository.",
@@ -9093,6 +9172,38 @@
     "os": "debian"
   },
   {
+    "name": "Fluxer",
+    "slug": "fluxer",
+    "desc": "Fluxer is an open source chat and VoIP platform and a self-hostable alternative to Discord. People join communities with text channels, voice and video calls, screen sharing, direct messages, roles and moderation tools, from the web app or the desktop and mobile apps.",
+    "script": "ct/fluxer.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/fluxer.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/fluxer.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [],
+    "category_names": [],
+    "notes": [
+      "Get the setup token with `/opt/fluxer/current/bin/fluxerd setup-token` in the container, open https://<IP> and accept the self-signed certificate to create the first admin.",
+      "Voice and video need TCP 7881 and UDP 7882 forwarded to the container."
+    ],
+    "warnings": [
+      "Without var_fluxer_domain the instance uses the container IP, so give the container a fixed address. A public domain needs ports 80 and 443 reachable for its Let's Encrypt certificate."
+    ],
+    "port": 443,
+    "website": "https://fluxer.com/",
+    "documentation": "https://docs.fluxer.com/operator/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/fluxer.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "os": "debian"
+  },
+  {
     "name": "FMD-Server",
     "slug": "fmd-server",
     "desc": "FMD allows you to locate and remotely control your Android device. This is useful if you have lost or misplaced it. FMD is decentralised, and users remain in full control of their data. With FMD, you can send commands to your phone: to locate it via GPS, to locate it via nearby cell towers, to take a picture, to lock it, to let it ring, or to factory-reset it.",
@@ -10112,7 +10223,7 @@
       "lxc"
     ],
     "config_path": "",
-    "os": "debian"
+    "os": "ubuntu"
   },
   {
     "name": "GitLab",
@@ -10613,7 +10724,8 @@
       "Compiled from source on install (no prebuilt bare-metal binary exists) and bundles Chromium + LibreOffice, so the first install takes a while and pulls in sizeable dependencies. The first conversion after a (re)start is slower while Chromium/LibreOffice warm up."
     ],
     "warnings": [
-      "The API listens on port 3000 with no authentication. Keep it on a private/internal network or place a reverse proxy with auth in front of it."
+      "The API listens on port 3000 with no authentication. Keep it on a private/internal network or place a reverse proxy with auth in front of it.",
+      "Paperless-ngx does not work with the current majors yet: Gotenberg 9 renamed the `pdfa` field and moved the PDF engine routes (paperless-ngx/paperless-ngx#14839), Tika 4 removed the `/tika/form` routes (paperless-ngx/paperless-ngx#14579)"
     ],
     "port": 3000,
     "website": "https://gotenberg.dev/",
@@ -11453,7 +11565,7 @@
     "notes": [
       "After container startup, login, switch to the hermes user (su - hermes) and run 'hermes setup' to configure your model provider and gateway server.",
       "OpenAI-compatible API server available at http://<container-ip>:8642/v1. API key is stored in /home/hermes/.hermes/.env.",
-      "The dashboard only listens inside the container. Set a password with 'passwd hermes' in the container console, then run on your own computer: ssh -fNL 9119:localhost:9119 hermes@<container-ip> and open http://localhost:9119\""
+      "The Webapp only listens inside the container. Set a password with 'passwd hermes' in the container console, then on your own computer run 'ssh -fNL 9119:localhost:9119 hermes@<container-ip>'. To sign in, run 'hermes webapp --no-open' as the hermes user and open the link it prints within 60 seconds."
     ],
     "warnings": [
       "Installation sources scripts outside of Community Scripts repo. Please check the source before installing.",
@@ -13259,7 +13371,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -21851,7 +21963,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
@@ -21982,8 +22094,8 @@
     ],
     "warnings": [],
     "port": 3000,
-    "website": "https://plant-it.org/",
-    "documentation": "https://docs.plant-it.org/latest/",
+    "website": "",
+    "documentation": "",
     "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/plant-it.webp",
     "updateable": true,
     "privileged": false,
@@ -23642,6 +23754,46 @@
       "pve"
     ],
     "config_path": "",
+    "os": "debian"
+  },
+  {
+    "name": "QuestDB",
+    "slug": "questdb",
+    "desc": "QuestDB is an open source time-series database built for fast ingestion and SQL queries with time-series extensions. Data arrives through the InfluxDB Line Protocol, the PostgreSQL wire protocol or a REST API, and a built-in web console runs queries and charts the results.",
+    "script": "ct/questdb.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/questdb.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/questdb.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00008"
+    ],
+    "category_names": [
+      "Databases"
+    ],
+    "notes": [
+      "The generated password is http.password in /opt/questdb_data/conf/server.conf. It logs in to the web console, the REST API and PostgreSQL clients on port 8812 (user admin).",
+      "QuestDB warns that vm.max_map_count is too low. For larger databases, set vm.max_map_count=1048576 with sysctl on the Proxmox host, since a container cannot change it."
+    ],
+    "warnings": [
+      "InfluxDB Line Protocol over TCP (port 9009) is turned off because it has no password check. Send ILP over HTTP to port 9000 with the same login, or set line.tcp.enabled=true in server.conf."
+    ],
+    "port": 9000,
+    "website": "https://questdb.com/",
+    "documentation": "https://questdb.com/docs/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/questdb.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "admin",
+      "password": ""
+    },
     "os": "debian"
   },
   {
@@ -28622,6 +28774,41 @@
     "os": "alpine"
   },
   {
+    "name": "Traefik Manager",
+    "slug": "traefik-manager",
+    "desc": "Traefik Manager is a web UI for Traefik that manages routes, middlewares, services and TLS options without hand-written YAML. It also shows certificates, access logs, CrowdSec decisions and the live Traefik state, and includes an editor for the static config.",
+    "script": "tools/addon/traefik-manager.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/tools/addon/traefik-manager.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/tools/addon/traefik-manager.sh",
+    "type": "addon",
+    "type_id": "88xtxy57q80v38v",
+    "categories": [
+      "scriptcat00021"
+    ],
+    "category_names": [
+      "Webservers & Proxies"
+    ],
+    "notes": [
+      "Run it inside an existing Debian Traefik LXC. It manages the files in Traefik's file provider directory.",
+      "The temporary first login password is shown at the end of the install, or with `journalctl -u traefik-manager | grep Password`."
+    ],
+    "warnings": [],
+    "port": 5000,
+    "website": "https://traefik-manager.xyzlab.dev/",
+    "documentation": "https://traefik-manager.xyzlab.dev/",
+    "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/webp/traefik-manager.webp",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc",
+      "vm"
+    ],
+    "config_path": "",
+    "os": ""
+  },
+  {
     "name": "TrailBase",
     "slug": "trailbase",
     "desc": "TrailBase is an open, single-executable Firebase alternative built on Rust, SQLite and Wasmtime. It turns your tables into type-safe REST and realtime APIs with built-in auth, file uploads, an MCP server and an admin UI, and runs custom server logic as WebAssembly components.",
@@ -28902,6 +29089,45 @@
     ],
     "config_path": "",
     "os": ""
+  },
+  {
+    "name": "TryPost",
+    "slug": "trypost",
+    "desc": "TryPost is an open-source social media scheduler. It plans, schedules and publishes posts to Instagram, TikTok, LinkedIn, X, YouTube, Bluesky, Mastodon and more from one calendar, with posting queues, approvals, an ideas board and per-channel insights. A REST API and an MCP server let scripts and AI agents create posts too.",
+    "script": "ct/trypost.sh",
+    "script_url": "https://raw.githubusercontent.com/community-scripts/ProxmoxVE/main/ct/trypost.sh",
+    "script_url_mirror": "https://git.community-scripts.org/community-scripts/ProxmoxVE/raw/branch/main/ct/trypost.sh",
+    "type": "lxc",
+    "type_id": "nm9bra8mzye2scg",
+    "categories": [
+      "scriptcat00019"
+    ],
+    "category_names": [
+      "Automation & Scheduling"
+    ],
+    "notes": [
+      "Sign in with TRYPOST_ADMIN_EMAIL and TRYPOST_ADMIN_PASSWORD from /opt/trypost_data/.env inside the container. Further users join by invite only."
+    ],
+    "warnings": [
+      "Connecting social networks needs a public HTTPS domain and your own OAuth app per network: set APP_URL and the network keys in /opt/trypost_data/.env, then run `php artisan optimize` in /opt/trypost."
+    ],
+    "port": 80,
+    "website": "https://trypost.it/",
+    "documentation": "https://github.com/trypostit/trypost",
+    "logo": "https://cdn.jsdelivr.net/gh/trypostit/trypost@main/public/favicon.svg",
+    "updateable": true,
+    "privileged": false,
+    "has_arm": false,
+    "is_dev": true,
+    "execute_in": [
+      "lxc"
+    ],
+    "config_path": "",
+    "default_credentials": {
+      "username": "admin@example.com",
+      "password": ""
+    },
+    "os": "debian"
   },
   {
     "name": "Tube Archivist",
@@ -30286,7 +30512,7 @@
     "updateable": true,
     "privileged": false,
     "has_arm": false,
-    "is_dev": true,
+    "is_dev": false,
     "execute_in": [
       "lxc"
     ],
